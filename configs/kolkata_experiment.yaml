@@ -1,0 +1,43 @@
+project:
+  name: kolkata-accident-hotspots
+  city: Kolkata, West Bengal, India
+  projected_crs: EPSG:32645
+  time_window: 1D
+  sequence_length: 14
+  prediction_horizon: 1
+
+data:
+  accidents_csv: data/raw/accidents_kolkata.csv
+  weather_csv: data/raw/weather_kolkata.csv
+  holiday_csv: data/external/india_holidays.csv
+  boundary_geojson: data/external/kolkata_boundary.geojson
+  processed_npz: data/processed/kolkata_graph_sequences.npz
+  cells_geojson: data/processed/voronoi_cells.geojson
+  intersections_geojson: data/processed/intersections.geojson
+  assigned_accidents_geojson: data/interim/accidents_assigned.geojson
+  metadata_json: data/processed/dataset_metadata.json
+
+osm:
+  network_type: drive
+  min_intersection_degree: 3
+
+model:
+  gcn_hidden_dim: 64
+  gcn_layers: 2
+  transformer_heads: 4
+  transformer_layers: 2
+  transformer_dropout: 0.1
+  external_hidden_dim: 32
+
+training:
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  epochs: 30
+  temporal_split:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  positive_class_weight: auto
+  checkpoint_path: checkpoints/vstgcn_kolkata.pt
+
